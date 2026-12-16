@@ -1,0 +1,9 @@
+{
+  "name": "DashboardLatestDisqus",
+  "type": "plugin",
+  "name_in_evo": "DashboardLatestDisqus",
+  "category": "Widgets",
+  "description": "Latest Disqus Comments widget for Evolution cms Dashboard",
+  "author": "Nicola1971",
+  "image": "assets/plugins/dashboarddisqus/thumb.webp"
+}
