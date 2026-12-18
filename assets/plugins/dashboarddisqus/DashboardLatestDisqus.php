@@ -23,8 +23,8 @@ if ($e->name !== 'OnManagerWelcomeHome') {
 $wdgVisibility = isset($wdgVisibility) ? trim((string)$wdgVisibility) : 'All';
 $ThisRole      = isset($ThisRole) ? trim((string)$ThisRole) : '';
 $ThisUser      = isset($ThisUser) ? trim((string)$ThisUser) : '';
-$wdgTitle      = isset($wdgTitle) ? (string)$wdgTitle : 'Disqus';
-$wdgicon       = isset($wdgicon) ? (string)$wdgicon : 'fa-comments';
+$wdgTitle      = isset($wdgTitle) ? (string)$wdgTitle : 'Latest Disqus Comments';
+$wdgicon       = isset($wdgicon) ? (string)$wdgicon : 'fa-commenting-o';
 $wdgposition   = isset($wdgposition) ? (int)$wdgposition : 1;
 $wdgsizex      = isset($wdgsizex) ? (int)$wdgsizex : 6;
 $wdgsizex      = ($wdgsizex >= 1 && $wdgsizex <= 12) ? $wdgsizex : 6;
@@ -38,8 +38,8 @@ $HeadBG        = isset($HeadBG) ? trim((string)$HeadBG) : '';
 $HeadColor     = isset($HeadColor) ? trim((string)$HeadColor) : '';
 $BodyBG        = isset($BodyBG) ? trim((string)$BodyBG) : '';
 $BodyColor     = isset($BodyColor) ? trim((string)$BodyColor) : '';
-$BodyHeight    = isset($BodyHeight) ? (int)$BodyHeight : 200;
-$BodyHeight    = ($BodyHeight > 0) ? $BodyHeight : 200;
+$BodyHeight    = isset($BodyHeight) ? (int)$BodyHeight : 300;
+$BodyHeight    = ($BodyHeight > 0) ? $BodyHeight : 300;
 
 /* ---------- visibilità ---------- */
 $role = (string)($_SESSION['mgrRole'] ?? '');
