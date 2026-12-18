@@ -70,14 +70,20 @@ switch ($e->name) {
             'error'  => 'Disqus: unable to load comments.',
         ), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
 
+        /* ATTENZIONE: su Evo 3 questo output viene inserito nella dashboard PRIMA del parsing dei tag.
+           Nello script e nel CSS non devono comparire aperture di tag Evo: "[" seguita da + & * ( ! [ % ~
+           oppure "{{". Un solo "[+" non chiuso blocca la sostituzione di tutti i segnaposto della dashboard. */
         $jsinclude = <<<JS
 <script>
 (function () {
     var cfg = {$jsCfg};
     function esc(s) {
-        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-            return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
-        });
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
     function safeUrl(u) {
         u = String(u || '');
@@ -85,7 +91,8 @@ switch ($e->name) {
     }
     function fmtDate(s) {
         s = String(s || '');
-        var d = new Date(/(Z|[+-]\d\d:?\d\d)$/.test(s) ? s : s + 'Z'); // Disqus: UTC senza fuso
+        var hasTz = /Z$/.test(s) || /\d\d:?\d\d$/.test(s.slice(19)); // fuso dopo i secondi
+        var d = new Date(hasTz ? s : s + 'Z'); // Disqus: UTC senza fuso
         return isNaN(d.getTime()) ? s : d.toLocaleString();
     }
     function load() {
